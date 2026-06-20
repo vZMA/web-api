@@ -135,19 +135,39 @@ router.get('/staff', async (req, res) => {
 				code: "ta",
 				users: []
 			},
+			ata: {
+				title: "Assistant Training Administrator",
+				code: "ata",
+				users: []
+			},
 			ec: {
-				title: "Events Team",
+				title: "Events Coordinator",
 				code: "ec",
 				users: []
 			},
+			aec: {
+				title: "Assistant Events Coordinator",
+				code: "aec",
+				users: []
+			},
 			wm: {
-				title: "Web Team",
+				title: "Web Master",
 				code: "wm",
+				users: []
+			},
+			awm: {
+				title: "Assistant Web Master",
+				code: "awm",
 				users: []
 			},
 			fe: {
 				title: "Facility Engineer",
 				code: "fe",
+				users: []
+			},
+			afe: {
+				title: "Assistant Facility Engineer",
+				code: "afe",
 				users: []
 			},
 			ins: {
