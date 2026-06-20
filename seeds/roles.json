@@ -38,4 +38,24 @@
   "code": "mtr",
   "order": 8,
   "class": "training"
+},{
+  "name": "Assistant TA",
+  "code": "ata",
+  "order": 9,
+  "class": "junior"
+},{
+  "name": "Assistant WM",
+  "code": "awm",
+  "order": 10,
+  "class": "junior"
+},{
+  "name": "Assistant EC",
+  "code": "aec",
+  "order": 11,
+  "class": "junior"
+},{
+  "name": "Assistant FE",
+  "code": "afe",
+  "order": 12,
+  "class": "junior"
 }]
