@@ -364,7 +364,7 @@ router.delete('/absence/:id', getUser, auth(['atm', 'datm', 'wm']), async(req, r
 	return res.json(res.stdRes);
 });
 
-router.get('/log', getUser, auth(['atm', 'datm', 'ta', 'fe', 'ec', 'wm']), async (req, res) => {
+router.get('/log', getUser, auth(['atm', 'datm', 'ata', 'ta', 'afe', 'fe', 'aec','ec', 'wm']), async (req, res) => {
 	const page = +req.query.page || 1;
 	const limit = +req.query.limit || 20;
 	const amount = await req.app.dossier.countDocuments();
