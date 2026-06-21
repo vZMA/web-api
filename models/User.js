@@ -76,7 +76,7 @@ userSchema.virtual('isSenior').get(function() {
 
 userSchema.virtual('isStaff').get(function() {
 	if(!this.roleCodes) return false;
-	const search = ['atm', 'datm', 'ta', 'ec', 'wm', 'fe'];
+	const search = ['atm', 'datm', 'ata','ta', 'aec' ,'ec', 'awm', 'wm', 'afe', 'fe'];
 	return this.roleCodes.some(r => search.includes(r));
 });
 
