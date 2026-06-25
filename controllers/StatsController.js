@@ -233,13 +233,13 @@ router.get('/activity', getUser, /*auth(['atm', 'datm', 'ta', 'fe', 'wm']),*/ as
 
 		const userData = {};
 		for(let user of users) {
-			let fiftyTime = await req.app.redis.get(`FIFTY:${user.cid}`);
-			if(!fiftyTime) {
-				fiftyTime = await getFiftyData(user.cid);
-				req.app.redis.set(`FIFTY:${user.cid}`, fiftyTime)
-				req.app.redis.expire(`FIFTY:${user.cid}`, 86400)
-			}
-			
+			// Read-only against the cache. The cache is warmed elsewhere
+			// (web-data-parser POSTs /stats/fifty/:cid on controller connect).
+			// Do NOT call getFiftyData() inline here: on a cold/expired cache
+			// that turns this report into hundreds of sequential, retrying
+			// external VATSIM calls, which rate-limit and hang the request.
+			const fiftyTime = await req.app.redis.get(`FIFTY:${user.cid}`) || 0;
+
 			const totalTime = Math.round(activityReduced[user.cid] / 1000) || 0;
 			const totalRequests = trainingReduced[user.cid] || 0;
 			const totalSessions = sessionsReduced[user.cid] || 0;
