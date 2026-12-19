@@ -52,7 +52,7 @@ const userSchema = new m.Schema({
 	ableToStaffEvents: {
 		type: Boolean,
 		default: false
-	}
+	},
 }, {
 	timestamps: true,
 });
