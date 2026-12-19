@@ -48,6 +48,10 @@ const userSchema = new m.Schema({
 	ableToRequestTraining: {
 		type: Boolean,
 		default: false
+	},
+	ableToStaffEvents: {
+		type: Boolean,
+		default: false
 	}
 }, {
 	timestamps: true,

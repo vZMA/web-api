@@ -1020,6 +1020,7 @@ router.put('/:cid', getUser, auth(['atm', 'datm', 'ta', 'fe', 'ec', 'wm', 'ins',
 			oi,
 			vis,
 			ableToRequestTraining,
+			ableToStaffEvents,
 			roleCodes: toApply.roles,
 			certCodes: toApply.certifications,
 		});
