@@ -984,7 +984,7 @@ router.put('/:cid', getUser, auth(['atm', 'datm', 'ta', 'fe', 'ec', 'wm', 'ins',
 			};
 		}
 		
-		const {fname, lname, email, oi, roles, certs, vis, ableToRequestTraining} = req.body.form;
+		const {fname, lname, email, oi, roles, certs, vis, ableToRequestTraining, ableToStaffEvents} = req.body.form;
 		const toApply = {
 			roles: [],
 			certifications: []
