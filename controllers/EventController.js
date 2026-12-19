@@ -125,6 +125,13 @@ router.put('/:slug/signup', getUser, async (req, res) => {
 			}
 		}
 
+		if(!res.user.ableToStaffEvents) {
+			throw {
+				code: 403,
+				message: "You are not currently able to staff events"
+			}
+		}
+
 		for(const r of req.body.requests) {
 			if((/^([A-Z]{2,3})(_([A-Z,0-9]{1,3}))?_(DEL|GND|TWR|APP|DEP|CTR)$/.test(r) || r.toLowerCase() === "any") === false) {
 				throw {
